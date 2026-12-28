@@ -29,6 +29,13 @@ func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m, tea.Quit
 	}
 
+	// Bubble Tea sends spaces separately, but the bundled text input
+	// only inserts characters received as KeyRunes.
+	if key, ok := msg.(tea.KeyMsg); ok && key.Type == tea.KeySpace {
+		key.Type = tea.KeyRunes
+		msg = key
+	}
+
 	_, cmd := m.input.Update(msg)
 	return m, cmd
 }
